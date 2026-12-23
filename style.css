@@ -22,7 +22,7 @@ body {
   -webkit-touch-callout: none;
 }
 
-textarea, input, .note-text, .letter-paper, .saved-item p,
+textarea, input, .note-text, .reader-text, .letter-paper, .saved-item p,
 .thought-item-old, .thought-item-new, .help-quote {
   -webkit-user-select: text;
   user-select: text;
@@ -746,6 +746,79 @@ h1 {
   font-family: 'Literata', Georgia, serif;
   font-size: 19px;
   line-height: 1.45;
+  white-space: pre-line;
+  /* На листке видно начало, длинная записка открывается целиком отдельным листом */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 9;
+  overflow: hidden;
+}
+
+.note-more {
+  display: block;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 0 18px;
+  border: 1.5px solid rgba(92, 70, 50, 0.55);
+  border-radius: 22px;
+  background: none;
+  color: #3A2A1C;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.note-more[hidden] { display: none; }
+
+/* Длинная записка: лист почти на весь экран, текст прокручивается внутри листа */
+.note-reader {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 14px calc(16px + env(safe-area-inset-bottom, 0px));
+  background: rgba(20, 14, 10, 0.86);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.note-reader[hidden] { display: none; }
+.note-reader.visible { opacity: 1; }
+
+.reader-paper {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+  max-width: 480px;
+  padding: 4px 4px 6px;
+  border: 26px solid transparent;
+  border-image: url('paper.webp') 52 fill / 26px stretch;
+  color: #3A2A1C;
+}
+
+.reader-text {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  font-family: 'Literata', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  outline: none;
+}
+
+.note-reader .btn-primary {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 480px;
 }
 
 .note-delete {

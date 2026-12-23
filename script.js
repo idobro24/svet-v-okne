@@ -1,6 +1,6 @@
 // Версия приложения. Меняйте её здесь при каждом заметном обновлении,
 // и она сама обновится внизу экранов и в разделе «О приложении».
-const APP_VERSION = '1.2';
+const APP_VERSION = '1.3';
 
 document.querySelectorAll('[data-version]').forEach(function (el) {
   el.textContent = APP_VERSION;
@@ -93,12 +93,47 @@ const ALL_PHRASES = [
   { text: 'Ты имеешь право закрыть дверь, за которой тебе было больно.' },
   { text: 'Тишина вокруг — не пустота. Это место для нового.' },
   { text: 'Ты не одна в том, что чувствуешь. Многие проходили этот путь и вышли к свету.' },
+  { text: 'То, что ты чувствуешь сейчас, — не навсегда. Чувства приходят и уходят, как волны.' },
+  { text: 'Тебе не нужно заслуживать отдых. Он полагается тебе просто так.' },
+  { text: 'Сделай вдох. Ты здесь, и на эту минуту этого достаточно.' },
+  { text: 'Можно быть одновременно уставшей и смелой.' },
+  { text: 'Не ругай себя за то, что тебе больно. Больно бывает живым.' },
+  { text: 'Сегодня можно сделать только половину. Или четверть. Это тоже считается.' },
+  { text: 'У тебя есть право передумать, остановиться и пойти медленнее.' },
+  { text: 'Ты не обязана улыбаться, если не хочется.' },
+  { text: 'Чашка чая, тёплый плед, пять минут тишины. Иногда забота выглядит так.' },
+  { text: 'Ты делаешь то, что можешь, с теми силами, которые есть. Это честно.' },
+  { text: 'Плохой день — это просто плохой день, а не вся ты.' },
+  { text: 'Поставь тяжёлое на полку хотя бы на час. Оно подождёт, а ты передохнёшь.' },
+  { text: 'Твоё «нет» — тоже забота о себе.' },
+  { text: 'Необязательно быть в порядке, чтобы быть любимой.' },
+  { text: 'Не каждый шаг должен вести вперёд. Иногда нужно просто постоять и отдышаться.' },
+  { text: 'Посмотри в окно. Там идёт обычная жизнь, и в ней есть место для тебя.' },
+  { text: 'Ты можешь грустить и всё равно ждать хорошего.' },
+  { text: 'Прости себе то, чего ты тогда не знала.' },
+  { text: 'Расслабь плечи. Разожми челюсть. Вот так, понемногу.' },
+  { text: 'Не нужно быть благодарной за трудности. Достаточно того, что ты их проходишь.' },
+  { text: 'Хорошее ещё случится. Необязательно знать когда.' },
+  { text: 'Тебя не нужно чинить. Тебя нужно беречь.' },
+  { text: 'Ты можешь отложить телефон, и мир подождёт.' },
+  { text: 'Слёзы тоже бывают отдыхом.' },
+  { text: 'Тебе можно хотеть простого: тепла, покоя, вкусного ужина.' },
+  { text: 'Дом внутри тебя никуда не делся. Просто сейчас в нём горит только одно окно.' },
+  { text: 'Маленький свет — тоже свет.' },
+  { text: 'Никто не проживает такое идеально. Ты проживаешь как можешь, и этого хватит.' },
+  { text: 'То, что ты зашла сюда, уже забота о себе.' },
+  { text: 'Сегодня ты можешь быть на своей стороне.' },
 
   { text: 'Напиши кому-то, кто тебя любит. Даже короткое «мне сейчас тяжело» — это уже много.', only: 'people' },
   { text: 'Разрешай близким помогать. Им важно быть рядом с тобой.', only: 'people' },
   { text: 'Ты не обязана рассказывать всем свою историю. Но одному близкому человеку — можно.', only: 'people' },
   { text: 'Позвони тому, с кем тебе тепло. Можно даже не говорить о главном.', only: 'people' },
   { text: 'Скажи близким, что тебе нужно: обнять, помолчать рядом или помочь с делами.', only: 'people' },
+  { text: 'Обними кого-нибудь подольше, если рядом есть кого обнять.', only: 'people' },
+  { text: 'Можно попросить близкого просто посидеть рядом и ничего не советовать.', only: 'people' },
+  { text: 'Близкие не всегда угадывают, что тебе тяжело. Им можно сказать об этом прямо.', only: 'people' },
+  { text: 'Ты не обуза. Для тех, кто тебя любит, ты родной человек.', only: 'people' },
+  { text: 'Прими помощь, которую предлагают. Даже если это просто пакет с продуктами.', only: 'people' },
 
   { text: 'Если сейчас кажется, что рядом никого нет, это чувство настоящее. Но оно не приговор.', only: 'alone' },
   { text: 'Тебе не обязательно иметь кого-то, чтобы заслуживать заботы. Ты заслуживаешь её и так.', only: 'alone' },
@@ -108,6 +143,12 @@ const ALL_PHRASES = [
   { text: 'Одиночество — это состояние, а не то, кто ты есть. Оно меняется.', only: 'alone' },
   { text: 'Начни с маленького: чат по интересам, встреча, разговор с соседкой.', only: 'alone' },
   { text: 'Даже если сегодня рядом никого, эти слова написаны для тебя. Ты не невидимка.', only: 'alone' },
+  { text: 'Быть одной сейчас — не значит, что с тобой что-то не так.', only: 'alone' },
+  { text: 'Приготовь себе ужин так, будто ждёшь дорогого гостя. Этот гость — ты.', only: 'alone' },
+  { text: 'Улыбка продавцу, пара слов соседке. Тепло иногда начинается с такой мелочи.', only: 'alone' },
+  { text: 'Необязательно искать сразу близкого друга. Для начала хватит места, где тебе спокойно.', only: 'alone' },
+  { text: 'Ты умеешь быть с собой в трудные дни. Это редкое и ценное умение.', only: 'alone' },
+  { text: 'Если вечер кажется слишком тихим, включи камин. Посидим вместе.', only: 'alone' },
 
   { text: 'Вы с малышом уже команда. И эта команда сильнее, чем кажется.', only: 'baby' },
   { text: 'Твоему ребёнку нужна не идеальная мама, а живая и любящая. Такая, как ты.', only: 'baby' },
@@ -118,7 +159,13 @@ const ALL_PHRASES = [
   { text: 'Малыш чувствует твою любовь, даже когда ты плачешь.', only: 'baby' },
   { text: 'Тебе не нужно быть идеальной, чтобы стать хорошей мамой.', only: 'baby' },
   { text: 'Отдыхай без чувства вины. Сейчас ты растишь целого человека.', only: 'baby' },
-  { text: 'Говори с малышом. Он уже слышит твой голос, и для него это самый родной звук.', only: 'baby' }
+  { text: 'Говори с малышом. Он уже слышит твой голос, и для него это самый родной звук.', only: 'baby' },
+  { text: 'Ты уже заботишься о малыше: ешь, спишь, дышишь. Это большая работа.', only: 'baby' },
+  { text: 'Не обязательно чувствовать счастье каждый день. Беременность бывает разной, и ты всё равно хорошая мама.', only: 'baby' },
+  { text: 'Можно волноваться и ждать одновременно. Так бывает у многих мам.', only: 'baby' },
+  { text: 'Не всё должно быть готово заранее. Малышу для начала нужны тепло, еда и ты.', only: 'baby' },
+  { text: 'Чужие советы можно выслушать и не следовать им. Вопросы о здоровье лучше задать своему врачу.', only: 'baby' },
+  { text: 'Положи ладонь на живот и просто подыши. Это ваша тихая минута.', only: 'baby' }
 ];
 
 // Отбираем фразы, которые подходят этому человеку.
@@ -135,6 +182,51 @@ function availablePhrases() {
   });
 }
 
+// ---------- Каждый раз новая фраза ----------
+
+// Телефон помнит, что уже показывали (key — отдельный список для каждого места в приложении).
+// Поэтому текст не повторится, пока человек не увидит все остальные, даже если закрыть приложение.
+const shownWithoutMemory = {}; // если память телефона недоступна, помним до закрытия страницы
+
+function loadShown(key) {
+  try {
+    const list = JSON.parse(localStorage.getItem(key));
+    if (Array.isArray(list)) return list;
+  } catch (error) {
+    // Память недоступна или запись испорчена — берём запасной список ниже.
+  }
+  return shownWithoutMemory[key] || [];
+}
+
+function markShown(key, text) {
+  const list = loadShown(key).filter(function (item) { return item !== text; });
+  list.push(text);
+  shownWithoutMemory[key] = list;
+  try {
+    localStorage.setItem(key, JSON.stringify(list));
+  } catch (error) {
+    // Если память недоступна, хватит запасного списка.
+  }
+}
+
+function pickFresh(key, texts) {
+  const shown = loadShown(key);
+  let fresh = texts.filter(function (text) { return !shown.includes(text); });
+  if (!fresh.length) {
+    // Увидели всё — начинаем новый круг, но не с того текста, который был последним.
+    const last = shown[shown.length - 1];
+    shownWithoutMemory[key] = [];
+    try { localStorage.removeItem(key); } catch (error) {}
+    fresh = texts.filter(function (text) { return text !== last; });
+    if (!fresh.length) fresh = texts;
+  }
+  const text = fresh[Math.floor(Math.random() * fresh.length)];
+  markShown(key, text);
+  return text;
+}
+
+const PHRASES_SHOWN_KEY = 'shownPhrases';
+
 let phrases = availablePhrases();
 
 // Находим элементы на странице по их id.
@@ -144,11 +236,11 @@ const saveBtn = document.getElementById('save');
 const savedListEl = document.getElementById('saved-list');
 const savedEmptyEl = document.getElementById('saved-empty');
 
-// Номер фразы, которая сейчас на экране.
-let current = 0;
-
 // Текст, который сейчас на экране (это может быть и ответ на «погоду»).
+// При каждом входе — новая фраза. Самая первая встреча начинается со спокойной фразы из начала списка.
 let currentText = phrases[0];
+if (profile) currentText = pickFresh(PHRASES_SHOWN_KEY, phrases);
+phraseEl.textContent = currentText;
 
 // Идёт ли сейчас смена фразы (чтобы частые нажатия не сбивали анимацию).
 let changing = false;
@@ -230,25 +322,6 @@ function renderSaved() {
 
 // ---------- Смена фраз ----------
 
-// «Колода» фраз: перемешиваем все и показываем по очереди, пока не закончатся.
-// Так фраза не повторится, пока человек не увидит все остальные.
-let deck = [];
-
-function pickNext() {
-  if (deck.length === 0) {
-    const order = [];
-    for (let i = 0; i < phrases.length; i++) order.push(i);
-    deck = shuffle(order);
-    // Чтобы на стыке колод не выпала та же фраза, что уже на экране.
-    if (deck.length > 1 && deck[deck.length - 1] === current) {
-      const last = deck.length - 1;
-      deck[last] = deck[0];
-      deck[0] = current;
-    }
-  }
-  return deck.pop();
-}
-
 // Плавно меняем текст на экране: прячем старый, ставим новый, показываем.
 function fadeTo(text) {
   if (changing) return;
@@ -266,8 +339,22 @@ function fadeTo(text) {
 
 nextBtn.addEventListener('click', function () {
   if (changing) return;
-  current = pickNext();
-  fadeTo(phrases[current]);
+  fadeTo(pickFresh(PHRASES_SHOWN_KEY, phrases));
+});
+
+// Приложение на телефоне часто не закрывается, а только сворачивается.
+// Если вернулись через NEW_VISIT_MINUTES минут или позже, это новый вход — встречаем новой фразой.
+let leftAt = 0;
+
+document.addEventListener('visibilitychange', function () {
+  if (document.hidden) {
+    leftAt = Date.now();
+    return;
+  }
+  if (!profile || !leftAt || Date.now() - leftAt < NEW_VISIT_MINUTES * 60 * 1000) return;
+  leftAt = 0;
+  fadeTo(pickFresh(PHRASES_SHOWN_KEY, phrases));
+  if (currentView === 'night') openNight();
 });
 
 // ---------- Погода внутри ----------
@@ -563,6 +650,8 @@ const noteEl = document.getElementById('jar-note');
 const noteDateEl = document.getElementById('note-date');
 const noteTextEl = document.getElementById('note-text');
 const noteDeleteBtn = document.getElementById('note-delete');
+const noteMoreBtn = document.getElementById('note-more');
+const jarLeftEl = document.getElementById('jar-left');
 const jarForm = document.getElementById('jar-form');
 const jarInput = document.getElementById('jar-input');
 const jarCancelBtn = document.getElementById('jar-cancel');
@@ -638,6 +727,7 @@ function showNote(index) {
   noteDateEl.textContent = formatDate(jar[index].date);
   noteTextEl.textContent = jar[index].text;
   noteEl.hidden = false;
+  updateNoteMore();
   restartAnimation(noteEl, 'appear');
 }
 
@@ -680,6 +770,7 @@ function closeForm() {
   jarForm.hidden = true;
   jarActions.hidden = false;
   jarInput.value = '';
+  updateJarLeft();
 }
 
 // Когда возвращаемся в банку, она снова «закрыта»: записка убрана, форма спрятана.
@@ -717,6 +808,61 @@ noteDeleteBtn.addEventListener('click', function () {
   noteEl.hidden = true;
   updateJarCount();
 });
+
+// ---------- Длинная записка отдельным листом ----------
+
+const readerEl = document.getElementById('note-reader');
+const readerDateEl = document.getElementById('reader-date');
+const readerTextEl = document.getElementById('reader-text');
+const readerCloseBtn = document.getElementById('reader-close');
+
+// На листке из банки видно начало записки. Если текст не поместился, появляется кнопка «Прочитать целиком».
+function updateNoteMore() {
+  if (noteEl.hidden || noteTextEl.offsetParent === null) return;
+  noteMoreBtn.hidden = noteTextEl.scrollHeight <= noteTextEl.clientHeight + 2;
+}
+
+noteMoreBtn.addEventListener('click', function () {
+  if (shownNote < 0) return;
+  readerDateEl.textContent = formatDate(jar[shownNote].date);
+  readerTextEl.textContent = jar[shownNote].text;
+  readerEl.hidden = false;
+  readerTextEl.scrollTop = 0;
+  requestAnimationFrame(function () {
+    readerEl.classList.add('visible');
+    readerCloseBtn.focus({ preventScroll: true });
+  });
+});
+
+function closeReader() {
+  readerEl.classList.remove('visible');
+  setTimeout(function () { readerEl.hidden = true; }, 300);
+}
+
+readerCloseBtn.addEventListener('click', closeReader);
+
+// Закрыть можно и нажатием на фон вокруг листа, и клавишей Esc.
+readerEl.addEventListener('click', function (event) {
+  if (event.target === readerEl) closeReader();
+});
+document.addEventListener('keydown', function (event) {
+  if (event.key === 'Escape' && !readerEl.hidden) closeReader();
+});
+
+// Когда догрузится шрифт или повернут экран, строки ложатся иначе — проверяем заново.
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateNoteMore);
+window.addEventListener('resize', updateNoteMore);
+
+// Когда место в записке заканчивается, предупреждаем, чтобы текст не обрезался молча.
+function updateJarLeft() {
+  const left = jarInput.maxLength - jarInput.value.length;
+  jarLeftEl.hidden = left > 300;
+  jarLeftEl.textContent = left > 0
+    ? 'Осталось символов: ' + left
+    : 'Место в этой записке закончилось. Продолжение можно положить второй запиской.';
+}
+
+jarInput.addEventListener('input', updateJarLeft);
 
 // ---------- Дыхание ----------
 
@@ -1045,11 +1191,14 @@ startDoneBtn.addEventListener('click', function () {
   // Новому человеку «Что нового» не показываем: для него новое всё.
   if (firstTime) markVersionSeen();
 
-  // Пересобираем список фраз под новые ответы и начинаем с первой.
+  // Пересобираем список фраз под новые ответы. Новому человеку — спокойная первая фраза.
   phrases = availablePhrases();
-  deck = []; // ответы поменялись — собираем колоду заново
-  current = 0;
-  currentText = phrases[0];
+  if (firstTime) {
+    currentText = phrases[0];
+    markShown(PHRASES_SHOWN_KEY, currentText);
+  } else {
+    currentText = pickFresh(PHRASES_SHOWN_KEY, phrases);
+  }
   phraseEl.textContent = currentText;
   updateHeart();
 
@@ -2237,11 +2386,24 @@ const NIGHT_TIPS = [
   { text: 'Если уже две недели не получается уснуть, даже когда есть возможность, скажи об этом врачу. Это важно.', only: 'baby' }
 ];
 
+// Слова под заголовком «Тихая ночь»: каждый раз, когда включают ночной режим, — новые.
+const NIGHT_GREETINGS = [
+  { text: 'Я приглушила свет. Можно включить камин, прочитать один совет и отложить телефон.' },
+  { text: 'Свет стал тише. Побудь здесь немного, никуда не нужно спешить.' },
+  { text: 'Я оставила только тёплый огонёк. Сейчас ничего не нужно решать, всё подождёт до утра.' },
+  { text: 'Здесь темно и спокойно. Не старайся уснуть, можно просто отдохнуть.' },
+  { text: 'Я убавила свет. Ночи без сна бывают у многих, ты не одна.' },
+  { text: 'Хорошо, что ты заглянула. Устройся поудобнее и включи камин, если хочется тепла.' }
+];
+
+const NIGHT_TIPS_SHOWN_KEY = 'shownNightTips';
+const NIGHT_GREETINGS_SHOWN_KEY = 'shownNightGreetings';
+
+const nightLeadEl = document.getElementById('night-lead');
 const nightTipEl = document.getElementById('night-tip');
 const nightDimEl = document.getElementById('night-dim');
 const nightEntryEl = document.getElementById('night-entry');
-let nightDeck = [];
-let nightIndex = 0;
+let nightTips = []; // советы, которые подходят этому человеку
 
 let nightFading = false;
 
@@ -2252,8 +2414,8 @@ function fitNightTipHeight() {
   const current = nightTipEl.textContent;
   let max = 0;
   nightTipEl.style.minHeight = '0';
-  nightDeck.forEach(function (tip) {
-    nightTipEl.textContent = tip.text;
+  nightTips.forEach(function (text) {
+    nightTipEl.textContent = text;
     max = Math.max(max, nightTipEl.offsetHeight);
   });
   nightTipEl.textContent = current;
@@ -2261,11 +2423,11 @@ function fitNightTipHeight() {
 }
 
 function openNight() {
-  nightDeck = shuffle(NIGHT_TIPS.filter(fitsProfile));
-  nightIndex = 0;
+  nightTips = NIGHT_TIPS.filter(fitsProfile).map(function (tip) { return tip.text; });
+  if (nightLeadEl) nightLeadEl.textContent = pickFresh(NIGHT_GREETINGS_SHOWN_KEY, NIGHT_GREETINGS.map(function (item) { return item.text; }));
   nightFading = false;
   nightTipEl.classList.remove('fading');
-  nightTipEl.textContent = nightDeck[0].text;
+  nightTipEl.textContent = pickFresh(NIGHT_TIPS_SHOWN_KEY, nightTips);
   fitNightTipHeight();
 }
 
@@ -2275,8 +2437,7 @@ document.getElementById('night-next').addEventListener('click', function () {
   nightFading = true;
   nightTipEl.classList.add('fading');
   setTimeout(function () {
-    nightIndex = (nightIndex + 1) % nightDeck.length;
-    nightTipEl.textContent = nightDeck[nightIndex].text;
+    nightTipEl.textContent = pickFresh(NIGHT_TIPS_SHOWN_KEY, nightTips);
     nightTipEl.classList.remove('fading');
     nightFading = false;
   }, 400);
@@ -2590,6 +2751,10 @@ document.addEventListener('visibilitychange', function () {
 // Список изменений для каждой версии. Для новой версии добавьте сюда новый блок
 // с тем же номером, что в APP_VERSION, — окно покажется всем один раз.
 const WHATS_NEW = {
+  '1.3': [
+    { icon: '💛', title: 'Каждый раз новые слова', text: 'При каждом входе тебя встречает другая фраза, и самих фраз стало намного больше. В «Тихой ночи» слова тоже меняются.' },
+    { icon: '📜', title: 'Длинные записки', text: 'В банку теперь помещается большая история. Если она не влезла на листок, нажми «Прочитать целиком».' }
+  ],
   '1.2': [
     { icon: '🌊', title: 'Мне сейчас очень тревожно', text: 'Кнопка на главном экране для минут, когда накрывает паника. Проведёт шаг за шагом: дыхание, пять опор вокруг и волна, которую можно переждать.' },
     { icon: '🌱', title: 'Маленький шаг', text: 'Когда нет сил, выбери одно крошечное дело и заметь, как ты после него. Ищи под погодой дня.' },
