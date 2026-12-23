@@ -2670,7 +2670,10 @@ function checkForUpdate() {
       const tooLong = new Promise(function (resolve) { setTimeout(resolve, 2000); });
       Promise.race([refreshed, tooLong]).then(function () {
         if (currentView === 'calm') return;
-        try { sessionStorage.setItem(KEEP_PHRASE_KEY, currentText); } catch (error) {}
+        // На экране первых вопросов фразы ещё нет, запоминать нечего.
+        if (profile) {
+          try { sessionStorage.setItem(KEEP_PHRASE_KEY, currentText); } catch (error) {}
+        }
         location.replace(location.pathname + '?v=' + fresh + location.hash);
       });
     })
