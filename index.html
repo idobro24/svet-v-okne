@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Literata:ital@0;1&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
   <!-- ?v=… — номер обновления: меняйте его вместе с файлами, чтобы iPhone не брал старую копию -->
-  <link rel="stylesheet" href="style.css?v=1.2.9">
+  <link rel="stylesheet" href="style.css?v=1.3.0">
   <!-- Заранее загружаем картинки бумаги, чтобы записка и письмо появлялись сразу, без мигания -->
   <link rel="preload" as="image" href="note2.webp">
   <link rel="preload" as="image" href="paper.webp">
@@ -118,7 +118,7 @@
       <!-- Появляется, когда пришёл срок открыть письмо -->
       <button class="letter-ready" id="letter-ready" type="button" data-go="letter" hidden>✉️ Тебе пришло письмо от себя из прошлого</button>
 
-      <p id="phrase">Сегодня достаточно просто прожить этот день.</p>
+      <p id="phrase"></p>
 
       <div class="actions">
         <button id="next" type="button">Ещё одну</button>
@@ -165,13 +165,15 @@
       <article class="note" id="jar-note" hidden>
         <p class="note-date" id="note-date"></p>
         <p class="note-text" id="note-text"></p>
+        <button class="note-more" type="button" id="note-more" hidden>Прочитать целиком</button>
         <button class="note-delete" type="button" id="note-delete">Убрать из банки</button>
       </article>
 
       <!-- Форма новой записки -->
       <form class="jar-form" id="jar-form" autocomplete="off" hidden>
         <label for="jar-input">Что хорошего было?</label>
-        <textarea id="jar-input" autocomplete="off" autocorrect="on" name="note-text" rows="4" maxlength="400" placeholder="Например: подруга привезла мандарины в два часа ночи"></textarea>
+        <textarea id="jar-input" autocomplete="off" autocorrect="on" name="note-text" rows="6" maxlength="5000" placeholder="Например: подруга привезла мандарины в два часа ночи"></textarea>
+        <p class="hint" id="jar-left" aria-live="polite" hidden></p>
         <div class="stack">
           <button class="btn-primary" type="submit">Положить в банку</button>
           <button class="btn-ghost" type="button" id="jar-cancel">Отмена</button>
@@ -498,7 +500,7 @@
         <button class="link back-btn" type="button" data-back="night">← Назад</button>
       </header>
       <h1>Тихая ночь</h1>
-      <p class="lead">Я приглушила свет. Можно включить камин, прочитать один совет и отложить телефон.</p>
+      <p class="lead" id="night-lead">Я приглушила свет. Можно включить камин, прочитать один совет и отложить телефон.</p>
       <button class="btn-ghost fire-toggle fire-wide" type="button" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.6 2.8 4.5 4.6 4.5 9a4.5 4.5 0 0 1-9 0c0-2 1-3.4 2.2-4.4.2 1.5.9 2.4 1.8 2.9C11 8 11.2 5.4 12 3z"/></svg>
         <span class="fire-label">Треск камина</span>
@@ -610,6 +612,15 @@
 
     </section>
 
+    <!-- Длинная записка из банки отдельным листом -->
+    <div class="note-reader" id="note-reader" hidden>
+      <div class="reader-paper" role="dialog" aria-modal="true" aria-labelledby="reader-date">
+        <p class="note-date" id="reader-date"></p>
+        <div class="reader-text" id="reader-text" tabindex="0"></div>
+      </div>
+      <button class="btn-primary" type="button" id="reader-close">Закрыть</button>
+    </div>
+
     <!-- Окно «Что нового» -->
     <div class="whatsnew" id="whatsnew" hidden>
       <div class="whatsnew-card" role="dialog" aria-modal="true" aria-labelledby="whatsnew-title">
@@ -649,6 +660,6 @@
     </nav>
 
   </div>
-  <script src="script.js?v=1.2.9"></script>
+  <script src="script.js?v=1.3.0"></script>
 </body>
 </html>
