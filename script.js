@@ -227,6 +227,20 @@ function pickFresh(key, texts) {
 
 const PHRASES_SHOWN_KEY = 'shownPhrases';
 
+// Когда приложение само обновляется, страница перезагружается через пару секунд после входа.
+// Чтобы фраза при этом не сменилась на глазах, передаём её новой странице.
+const KEEP_PHRASE_KEY = 'keepPhrase';
+
+function takeKeptPhrase() {
+  try {
+    const text = sessionStorage.getItem(KEEP_PHRASE_KEY);
+    sessionStorage.removeItem(KEEP_PHRASE_KEY);
+    return text;
+  } catch (error) {
+    return null;
+  }
+}
+
 let phrases = availablePhrases();
 
 // Находим элементы на странице по их id.
@@ -239,7 +253,7 @@ const savedEmptyEl = document.getElementById('saved-empty');
 // Текст, который сейчас на экране (это может быть и ответ на «погоду»).
 // При каждом входе — новая фраза. Самая первая встреча начинается со спокойной фразы из начала списка.
 let currentText = phrases[0];
-if (profile) currentText = pickFresh(PHRASES_SHOWN_KEY, phrases);
+if (profile) currentText = takeKeptPhrase() || pickFresh(PHRASES_SHOWN_KEY, phrases);
 phraseEl.textContent = currentText;
 
 // Идёт ли сейчас смена фразы (чтобы частые нажатия не сбивали анимацию).
@@ -2574,6 +2588,8 @@ const isDevSite = location.hostname.indexOf('dev--') === 0
 // Подключаем счётчик посещений GoatCounter (только на основном сайте).
 function startCounting() {
   if (isDevSite) return;
+  // После самообновления в адресе есть ?v=…: считаем такие входы вместе с обычными.
+  window.goatcounter = { path: location.pathname.replace(/index\.html$/, '') || '/' };
   const script = document.createElement('script');
   script.async = true;
   script.src = 'https://gc.zgo.at/count.js';
@@ -2648,7 +2664,15 @@ function checkForUpdate() {
       // Не перебиваем тревожный сценарий: обновимся при следующем открытии.
       if (currentView === 'calm') return;
 
-      location.replace(location.pathname + '?v=' + fresh + location.hash);
+      // Заодно обновляем сохранённую копию главной страницы, чтобы в следующий раз
+      // телефон сразу открыл новую и перезагрузка не понадобилась.
+      const refreshed = fetch(location.pathname, { cache: 'reload' }).catch(function () {});
+      const tooLong = new Promise(function (resolve) { setTimeout(resolve, 2000); });
+      Promise.race([refreshed, tooLong]).then(function () {
+        if (currentView === 'calm') return;
+        try { sessionStorage.setItem(KEEP_PHRASE_KEY, currentText); } catch (error) {}
+        location.replace(location.pathname + '?v=' + fresh + location.hash);
+      });
     })
     .catch(function () {
       // Нет интернета — работаем с тем, что есть.
@@ -2666,7 +2690,7 @@ document.addEventListener('visibilitychange', function () {
 
 // Плашку показываем, только если за месяц набралось хотя бы столько людей,
 // чтобы маленькое число не прозвучало одиноко. Поставьте 0, чтобы показывать всегда.
-const MIN_PEOPLE = 10;
+const MIN_PEOPLE = 3;
 
 // Если приложение было свёрнуто дольше стольких минут, возвращение считаем новым входом.
 const NEW_VISIT_MINUTES = 30;
