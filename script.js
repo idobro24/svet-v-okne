@@ -731,15 +731,14 @@ function showNote(index) {
   restartAnimation(noteEl, 'appear');
 }
 
-// Достаём случайную записку, по возможности не ту, что уже открыта.
+// Достаём случайную записку из тех, что ещё не доставали. Когда прочитаны все — начинается новый круг.
+// Записки узнаём по дате: она у каждой своя, а текст может совпасть.
+const JAR_SHOWN_KEY = 'shownJarNotes';
+
 jarDrawBtn.addEventListener('click', function () {
   if (jar.length === 0 || noteAnimating) return;
-  let index = 0;
-  if (jar.length > 1) {
-    do {
-      index = Math.floor(Math.random() * jar.length);
-    } while (index === shownNote);
-  }
+  const dates = jar.map(function (note) { return note.date; });
+  const index = dates.indexOf(pickFresh(JAR_SHOWN_KEY, dates));
 
   restartAnimation(jarPhotoEl, 'shake');
 
@@ -797,6 +796,7 @@ jarForm.addEventListener('submit', function (event) {
   closeForm();
   updateJarCount();
   showNote(jar.length - 1); // сразу показываем, что записка в банке
+  markShown(JAR_SHOWN_KEY, jar[jar.length - 1].date); // её только что видели
 });
 
 noteDeleteBtn.addEventListener('click', function () {
